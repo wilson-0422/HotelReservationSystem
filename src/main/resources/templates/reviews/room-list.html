@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<div layout:fragment="content">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/}">首页</a></li>
+            <li class="breadcrumb-item"><a th:href="@{/rooms}">客房浏览</a></li>
+            <li class="breadcrumb-item"><a th:href="@{/rooms/{id}(id=${room.id})}" th:text="${room.roomNumber}">房间</a></li>
+            <li class="breadcrumb-item active">住客评价</li>
+        </ol>
+    </nav>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-star"></i> <span th:text="${room.roomNumber} + ' - ' + ${room.roomType}">房间</span> 评价</h2>
+        <a th:href="@{/reviews/create(roomId=${room.id})}" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> 发表评价
+        </a>
+    </div>
+
+    <div class="row" th:if="${!#lists.isEmpty(reviews)}">
+        <div class="col-md-6 mb-4" th:each="review : ${reviews}">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="card-title mb-0" th:text="${review.customer.firstName} + ${review.customer.lastName}">客户</h6>
+                        <div>
+                            <span th:each="i : ${#numbers.sequence(1, review.rating)}" class="text-warning">
+                                <i class="bi bi-star-fill"></i>
+                            </span>
+                            <span th:each="i : ${#numbers.sequence(1, 5 - review.rating)}" class="text-muted">
+                                <i class="bi bi-star"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-muted small">
+                        <span th:text="${#temporals.format(review.reviewDate, 'yyyy-MM-dd HH:mm')}">2024-01-01</span>
+                    </p>
+                    <p class="card-text" th:text="${review.comment}">评价内容</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${#lists.isEmpty(reviews)}" class="text-center py-5">
+        <i class="bi bi-star display-1 text-muted"></i>
+        <h4 class="text-muted mt-3">暂无评价</h4>
+        <a th:href="@{/reviews/create(roomId=${room.id})}" class="btn btn-primary mt-2">发表第一条评价</a>
+    </div>
+</div>
+</html>

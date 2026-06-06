@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<div layout:fragment="content">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/}">首页</a></li>
+            <li class="breadcrumb-item"><a th:href="@{/reservations}">预订管理</a></li>
+            <li class="breadcrumb-item active" th:text="${reservation.reservationNumber}">RES-001</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">预订详情</h5>
+                    <span class="badge bg-success" th:if="${reservation.status == '已确认'}">已确认</span>
+                    <span class="badge bg-secondary" th:if="${reservation.status == '已取消'}">已取消</span>
+                    <span class="badge bg-info" th:if="${reservation.status == '已完成'}">已完成</span>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless">
+                        <tr>
+                            <th width="150">预订编号</th>
+                            <td th:text="${reservation.reservationNumber}">RES-001</td>
+                        </tr>
+                        <tr>
+                            <th>客户</th>
+                            <td th:text="${reservation.customer.firstName} + ${reservation.customer.lastName}">客户</td>
+                        </tr>
+                        <tr>
+                            <th>客户电话</th>
+                            <td th:text="${reservation.customer.phone}">13800000000</td>
+                        </tr>
+                        <tr>
+                            <th>房间号</th>
+                            <td th:text="${reservation.room.roomNumber} + ' (' + ${reservation.room.roomType} + ')'">房间</td>
+                        </tr>
+                        <tr>
+                            <th>入住日期</th>
+                            <td th:text="${#temporals.format(reservation.checkInDate, 'yyyy-MM-dd')}">2024-01-01</td>
+                        </tr>
+                        <tr>
+                            <th>退房日期</th>
+                            <td th:text="${#temporals.format(reservation.checkOutDate, 'yyyy-MM-dd')}">2024-01-02</td>
+                        </tr>
+                        <tr>
+                            <th>住客数量</th>
+                            <td th:text="${reservation.guestCount}">1</td>
+                        </tr>
+                        <tr>
+                            <th>总金额</th>
+                            <td><strong class="text-primary" th:text="${reservation.totalPrice} + '元'">299元</strong></td>
+                        </tr>
+                        <tr th:if="${reservation.specialRequests}">
+                            <th>特殊要求</th>
+                            <td th:text="${reservation.specialRequests}">无</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="card-footer">
+                    <a th:href="@{/reservations}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> 返回列表
+                    </a>
+                    <a th:if="${reservation.status == '已确认'}"
+                       th:href="@{/payments/create(reservationId=${reservation.id})}"
+                       class="btn btn-success float-end">
+                        <i class="bi bi-credit-card"></i> 支付
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</html>

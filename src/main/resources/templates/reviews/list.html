@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<div layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-star"></i> 住客评价</h2>
+        <a th:href="@{/reviews/create}" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> 发表评价
+        </a>
+    </div>
+
+    <div class="row" th:if="${!#lists.isEmpty(reviews)}">
+        <div class="col-md-6 mb-4" th:each="review : ${reviews}">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="card-title mb-0" th:text="${review.customer.firstName} + ${review.customer.lastName}">客户</h6>
+                        <div>
+                            <span th:each="i : ${#numbers.sequence(1, review.rating)}" class="text-warning">
+                                <i class="bi bi-star-fill"></i>
+                            </span>
+                            <span th:each="i : ${#numbers.sequence(1, 5 - review.rating)}" class="text-muted">
+                                <i class="bi bi-star"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-muted small">
+                        房间: <span th:text="${review.room.roomNumber} + ' (' + ${review.room.roomType} + ')'">房间</span> |
+                        日期: <span th:text="${#temporals.format(review.reviewDate, 'yyyy-MM-dd HH:mm')}">2024-01-01</span>
+                    </p>
+                    <p class="card-text" th:text="${review.comment}">评价内容</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${#lists.isEmpty(reviews)}" class="text-center py-5">
+        <i class="bi bi-star display-1 text-muted"></i>
+        <h4 class="text-muted mt-3">暂无评价</h4>
+        <p class="text-muted">成为第一个发表评价的客户</p>
+        <a th:href="@{/reviews/create}" class="btn btn-primary mt-2">发表评价</a>
+    </div>
+</div>
+</html>

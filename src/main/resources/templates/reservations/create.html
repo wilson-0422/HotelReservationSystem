@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<div layout:fragment="content">
+    <h2 class="mb-4"><i class="bi bi-calendar-plus"></i> 新建预订</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <form th:action="@{/reservations}" method="post" th:object="${reservationDTO}">
+                        <div class="mb-3">
+                            <label for="roomId" class="form-label">选择房间 *</label>
+                            <select class="form-select" id="roomId" th:field="*{roomId}" required>
+                                <option value="">请选择房间</option>
+                                <option th:each="room : ${rooms}" th:value="${room.id}"
+                                        th:text="${room.roomNumber} + ' - ' + ${room.roomType} + ' (' + ${room.price} + '元/晚)'"
+                                        th:selected="${selectedRoomId != null && selectedRoomId == room.id}">
+                                </option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="customerId" class="form-label">选择客户 *</label>
+                            <select class="form-select" id="customerId" th:field="*{customerId}" required>
+                                <option value="">请选择客户</option>
+                                <option th:each="customer : ${customers}" th:value="${customer.id}"
+                                        th:text="${customer.firstName} + ${customer.lastName} + ' (' + ${customer.phone} + ')'">
+                                </option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="checkInDate" class="form-label">入住日期 *</label>
+                                <input type="date" class="form-control" id="checkInDate" th:field="*{checkInDate}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="checkOutDate" class="form-label">退房日期 *</label>
+                                <input type="date" class="form-control" id="checkOutDate" th:field="*{checkOutDate}" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="guestCount" class="form-label">住客数量</label>
+                            <input type="number" class="form-control" id="guestCount" th:field="*{guestCount}"
+                                   min="1" value="1">
+                        </div>
+                        <div class="mb-3">
+                            <label for="specialRequests" class="form-label">特殊要求</label>
+                            <textarea class="form-control" id="specialRequests" th:field="*{specialRequests}"
+                                      rows="3" placeholder="如有特殊要求请在此说明"></textarea>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-lg"></i> 提交预订
+                            </button>
+                            <a th:href="@{/reservations}" class="btn btn-outline-secondary">取消</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<div layout:fragment="content">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/}">首页</a></li>
+            <li class="breadcrumb-item"><a th:href="@{/rooms}">客房浏览</a></li>
+            <li class="breadcrumb-item active" th:text="${room.roomNumber}">房间号</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h2 th:text="${room.roomType}">房型</h2>
+                    <h5 class="text-muted">房间号: <span th:text="${room.roomNumber}">101</span></h5>
+                    <hr>
+                    <p th:text="${room.description}">描述</p>
+                    <div class="mb-3">
+                        <span class="badge bg-info" th:text="${room.floor} + '楼'">1楼</span>
+                        <span class="badge bg-warning text-dark" th:text="'最大容纳' + ${room.capacity} + '人'">容纳1人</span>
+                        <span class="badge bg-success" th:if="${room.available}">可预订</span>
+                        <span class="badge bg-danger" th:unless="${room.available}">已满</span>
+                    </div>
+                    <h3 class="text-primary">
+                        <span th:text="${room.price}">299</span> 元/晚
+                    </h3>
+                </div>
+                <div class="card-footer">
+                    <a th:href="@{/rooms}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> 返回列表
+                    </a>
+                    <a th:if="${room.available}" th:href="@{/reservations/create(roomId=${room.id})}"
+                       class="btn btn-primary float-end">
+                        <i class="bi bi-calendar-plus"></i> 立即预订
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-info-circle"></i> 预订须知</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-check-circle text-success"></i> 入住时间: 14:00</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-success"></i> 退房时间: 12:00</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-success"></i> 免费WiFi</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-success"></i> 24小时前台</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-success"></i> 免费取消（入住前24小时）</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</html>

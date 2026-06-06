@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<div layout:fragment="content">
+    <div class="hero-section text-center py-5 mb-4 bg-primary text-white rounded">
+        <h1 class="display-4">欢迎来到酒店预订系统</h1>
+        <p class="lead">为您提供最优质的住宿体验，轻松预订，安心入住</p>
+        <a th:href="@{/rooms}" class="btn btn-light btn-lg mt-3">
+            <i class="bi bi-search"></i> 浏览客房
+        </a>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="bi bi-door-open display-4 text-primary"></i>
+                    <h5 class="card-title mt-3">精选客房</h5>
+                    <p class="card-text">多种房型可选，满足不同需求，从经济单人间到豪华套房一应俱全</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="bi bi-calendar-check display-4 text-success"></i>
+                    <h5 class="card-title mt-3">便捷预订</h5>
+                    <p class="card-text">在线实时预订，快速确认，支持多种支付方式</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="bi bi-star display-4 text-warning"></i>
+                    <h5 class="card-title mt-3">优质服务</h5>
+                    <p class="card-text">24小时客服支持，专业团队为您提供贴心服务</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <h3 class="mb-4"><i class="bi bi-star-fill text-warning"></i> 热门推荐</h3>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">单人间</h5>
+                    <p class="text-muted">299元/晚起</p>
+                    <p class="card-text">舒适单人间，配有大床、独立卫浴、免费WiFi，适合商务出行</p>
+                    <a th:href="@{/rooms(type='单人间')}" class="btn btn-outline-primary">查看详情</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">双人间</h5>
+                    <p class="text-muted">499元/晚起</p>
+                    <p class="card-text">豪华双人间，配有双人床、落地窗、浴缸，适合情侣度假</p>
+                    <a th:href="@{/rooms(type='双人间')}" class="btn btn-outline-primary">查看详情</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">套房</h5>
+                    <p class="text-muted">799元/晚起</p>
+                    <p class="card-text">豪华套房，配有客厅、卧室、按摩浴缸，适合家庭出游</p>
+                    <a th:href="@{/rooms(type='套房')}" class="btn btn-outline-primary">查看详情</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</html>

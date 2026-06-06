@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<div layout:fragment="content">
+    <h2 class="mb-4"><i class="bi bi-door-open"></i> 客房浏览</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="btn-group">
+                <a th:href="@{/rooms}" class="btn btn-outline-primary" th:classappend="${selectedType == null && selectedCapacity == null} ? 'active' : ''">全部</a>
+                <a th:href="@{/rooms(type='单人间')}" class="btn btn-outline-primary" th:classappend="${selectedType == '单人间'} ? 'active' : ''">单人间</a>
+                <a th:href="@{/rooms(type='双人间')}" class="btn btn-outline-primary" th:classappend="${selectedType == '双人间'} ? 'active' : ''">双人间</a>
+                <a th:href="@{/rooms(type='套房')}" class="btn btn-outline-primary" th:classappend="${selectedType == '套房'} ? 'active' : ''">套房</a>
+                <a th:href="@{/rooms(type='豪华套房')}" class="btn btn-outline-primary" th:classappend="${selectedType == '豪华套房'} ? 'active' : ''">豪华套房</a>
+            </div>
+        </div>
+        <div class="col-md-4 text-end">
+            <span class="text-muted">共 <strong th:text="${#lists.size(rooms)}">0</strong> 间可用客房</span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-4" th:each="room : ${rooms}">
+            <div class="card h-100 room-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="card-title mb-0" th:text="${room.roomType}">房型</h5>
+                        <span class="badge bg-success" th:if="${room.available}">可预订</span>
+                        <span class="badge bg-secondary" th:unless="${room.available}">已满</span>
+                    </div>
+                    <h6 class="text-muted">房间号: <span th:text="${room.roomNumber}">101</span></h6>
+                    <p class="card-text text-muted" th:text="${room.description}">描述</p>
+                    <div class="mb-2">
+                        <span class="badge bg-info me-1" th:text="${room.floor} + '楼'">1楼</span>
+                        <span class="badge bg-warning text-dark" th:text="'容纳' + ${room.capacity} + '人'">容纳1人</span>
+                    </div>
+                    <h4 class="text-primary">
+                        <span th:text="${room.price}">299</span> 元/晚
+                    </h4>
+                </div>
+                <div class="card-footer bg-white border-top-0">
+                    <a th:href="@{/rooms/{id}(id=${room.id})}" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-eye"></i> 详情
+                    </a>
+                    <a th:if="${room.available}" th:href="@{/reservations/create(roomId=${room.id})}"
+                       class="btn btn-primary btn-sm float-end">
+                        <i class="bi bi-calendar-plus"></i> 预订
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${#lists.isEmpty(rooms)}" class="text-center py-5">
+        <i class="bi bi-inbox display-1 text-muted"></i>
+        <h4 class="text-muted mt-3">暂无可用客房</h4>
+        <p class="text-muted">请稍后再来查看</p>
+    </div>
+</div>
+</html>
